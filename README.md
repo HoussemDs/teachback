@@ -70,14 +70,18 @@ All numbers below come from `python eval/evaluate.py` on the five synthetic lett
 
 **Adversarial test:** a mock model (`tests/mock_llm_server.py`) answers like a careless small model: it doubles a dose, flips "do not take ibuprofen" into "you can take ibuprofen", cites a line that does not exist and invents "take warfarin 10 mg". Every one of these sentences was blocked (18 across the 5 letters) and none reached the plan. See `eval/results_mock_adversarial.md`.
 
-**MedGemma 2 E4B:** run `python eval/evaluate.py --base-url http://localhost:11434/v1 --model medgemma2-e4b` to fill `eval/results.md` with model coverage, blocked sentences and reading grade.
+**MedGemma 2 E4B** (UD-Q4_K_XL, Ollama, Kaggle T4 x2, thinking disabled): 100% of safety points covered by the model's own sentences, 3 of 111 model sentences blocked by the grounding checks, median reading grade 6.9 to 4.3, median 17 seconds per letter. See `eval/results.md`.
+
+**Photos:** the five letters drawn as slightly rotated images and read by MedGemma 2: every number in each letter was read back and all 22 medicines were found. These are clean synthetic images, not real phone photos. Reproduce with `python eval/photo_test.py --out out` against a running model server.
+
+**Public datasets:** `eval/benchmark.py` and `notebooks/teachback_benchmark.ipynb` run TeachBack on MTSamples discharge summaries and Asclepius synthetic notes, and compare rewrites on PLABA, with charts.
 
 ## Run it
 
 Requirements: Python 3.10+.
 
 ```bash
-git clone <this repo> teachback && cd teachback
+git clone https://github.com/HoussemDs/teachback && cd teachback
 python -m venv .venv && source .venv/bin/activate      # fish: source .venv/bin/activate.fish
 pip install -r requirements.txt
 python app.py                                           # rules-only mode at http://127.0.0.1:7860

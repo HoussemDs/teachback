@@ -42,6 +42,7 @@ Emergency warning signs are pinned to the top of the plan.
 - In the adversarial test, all 18 injected bad sentences were blocked before reaching the patient.
 - Medical jargon words dropped from 37 to 3 across the five letters in rules-only mode.
 - With MedGemma 2 E4B (Q4, Ollama, Kaggle T4 x2) on the five test letters: 100% of safety points covered by the model's own sentences, 3 of 111 model sentences blocked by the grounding checks, median reading grade 6.9 to 4.3, median 17 seconds per letter.
+- The same five letters as images: MedGemma 2 read back every number and all 22 medicines (clean synthetic images).
 
 ## What we learned
 

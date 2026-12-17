@@ -31,6 +31,8 @@ Say: "TeachBack uses the teach-back method nurses already trust, a small open me
 End on the app title.
 
 ## Recording tips
+- Photo input is one button: open "Read the letter from a photo", add the photo, press "Read photo and explain it".
+- The line "No internet, the letter never leaves this computer" is only true if the model runs on this computer. Change it if you record against Kaggle.
 - 1080p, browser zoom 110%, hide bookmarks.
 - Run the letter once before recording so the model is warm.
 - If the model is slow on your laptop, record on the Kaggle notebook's public link, or cut the waiting time.
