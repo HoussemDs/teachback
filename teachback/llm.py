@@ -38,6 +38,11 @@ class OpenAICompatBackend:
             "temperature": self.temperature,
             "max_tokens": max_tokens,
         }
+        # MedGemma 2 is a thinking model. Left on, it spends all of max_tokens reasoning
+        # and never writes the answer. Set TEACHBACK_REASONING="" to leave it unset.
+        effort = os.environ.get("TEACHBACK_REASONING", "none")
+        if effort:
+            payload["reasoning_effort"] = effort
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
         t0 = time.time()
@@ -50,6 +55,7 @@ class OpenAICompatBackend:
         if r.status_code >= 400 and json_mode:
             # Some servers reject response_format; retry once without it.
             payload.pop("response_format", None)
+            payload.pop("reasoning_effort", None)
             r = requests.post(self.base_url.rstrip("/") + "/chat/completions", json=payload, timeout=self.timeout,
                               headers={"Authorization": f"Bearer {self.api_key}"})
         r.raise_for_status()
