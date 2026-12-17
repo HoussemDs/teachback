@@ -41,7 +41,7 @@ Emergency warning signs are pinned to the top of the plan.
 - 100% of plan sentences carry a source line, and 100% of the safety checklist reaches the plan, on all five test letters.
 - In the adversarial test, all 18 injected bad sentences were blocked before reaching the patient.
 - Medical jargon words dropped from 37 to 3 across the five letters in rules-only mode.
-- [MedGemma 2 E4B: model coverage X%, blocked sentences Y, reading grade A to B, Z seconds per letter on a laptop CPU.]
+- With MedGemma 2 E4B (Q4, Ollama, Kaggle T4 x2) on the five test letters: 100% of safety points covered by the model's own sentences, 3 of 111 model sentences blocked by the grounding checks, median reading grade 6.9 to 4.3, median 17 seconds per letter.
 
 ## What we learned
 
