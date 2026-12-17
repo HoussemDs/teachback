@@ -96,3 +96,19 @@ def test_fhir_bundle_marks_stopped_drugs():
 def test_extract_json_handles_code_fences_and_prose():
     assert extract_json('```json\n{"a": 1}\n```') == {"a": 1}
     assert extract_json('Here you go: {"sentences": []} hope it helps') == {"sentences": []}
+
+
+def test_inline_caps_headers_are_parsed():
+    raw = ("DISCHARGE DIAGNOSES:,1.  Hypertension.,DISCHARGE MEDICATIONS: , Lisinopril 10 mg daily.  Zyprexa 5 mg p.o. b.i.d.,"
+           "MENTAL STATUS:, Calm after 5 mg dose.,FOLLOWUP: , See the clinic in 2 weeks.")
+    pts = extract_points(parse_letter(raw))
+    meds = [p.data["name"] for p in pts if p.kind == "medication"]
+    assert meds == ["Lisinopril", "Zyprexa"]
+    assert any(p.kind == "follow_up" and p.data["when"] == "in 2 weeks" for p in pts)
+
+
+def test_inline_lowercase_headers_are_parsed():
+    raw = ("patient: 60-year-old male\nhospital course: the patient recovered.\n"
+           "discharge medications: metformin 500 mg twice daily.\nfollow-up: see the clinic in 3 days.")
+    pts = extract_points(parse_letter(raw))
+    assert {"medication", "follow_up"} <= {p.kind for p in pts}
