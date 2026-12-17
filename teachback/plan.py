@@ -27,7 +27,7 @@ Rules:
 4. Address the patient as "you". Start instructions with a verb when you can (Take, Stop, Call, Weigh).
 5. Every sentence must list the line numbers it comes from.
 Answer with JSON only, in this shape:
-{{"sentences": [{{"text": "Take furosemide 40 mg once a day in the morning.", "lines": [18]}}]}}"""
+{{"sentences": [{{"text": "<one plain sentence about these lines>", "lines": [<line number>]}}]}}"""
 
 SIMPLER = "Your sentences are still too hard. Rewrite them shorter and simpler, at a grade {grade} level, same rules, same JSON shape."
 
