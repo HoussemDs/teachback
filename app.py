@@ -40,7 +40,9 @@ def read_photo(path, engine, base_url, model):
     if not path:
         return gr.update(), "Add a photo first."
     text, note = image_to_text(path, make_backend(engine, base_url, model))
-    return (text or gr.update()), note
+    if text:
+        note += ". Check every dose and date against the paper letter; a photo can be misread."
+    return text, note
 
 
 def test_connection(engine, base_url, model):
@@ -127,7 +129,7 @@ def build_ui():
                 letter = gr.Textbox(label="Discharge letter text", lines=14, placeholder="Paste the letter here, or read it from a photo below.")
                 with gr.Accordion("Read the letter from a photo", open=False):
                     photo = gr.Image(type="filepath", label="Photo of the letter")
-                    photo_btn = gr.Button("Read photo")
+                    photo_btn = gr.Button("Read photo and explain it", variant="primary")
                     photo_note = gr.Markdown()
             with gr.Column(scale=1):
                 engine = gr.Radio(ENGINES, value=DEFAULT_ENGINE, label="Engine")
@@ -160,7 +162,11 @@ def build_ui():
                 metrics_out = gr.HTML()
 
         sample.change(load_sample, sample, letter)
-        photo_btn.click(read_photo, [photo, engine, base_url, model], [letter, photo_note])
+        photo_btn.click(read_photo, [photo, engine, base_url, model], [letter, photo_note]).then(
+            lambda text, *rest: analyse(text, *rest) if text.strip() else [gr.update()] * (9 + MAX_Q),
+            [letter, engine, base_url, model, language, grade],
+            [plan_out, letter_out, checklist_out, metrics_out, quiz_state, own_q, quiz_out, own_out, files, *radios],
+        )
         ping_btn.click(test_connection, [engine, base_url, model], ping_out)
         go.click(
             analyse,

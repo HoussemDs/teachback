@@ -112,3 +112,22 @@ def test_inline_lowercase_headers_are_parsed():
            "discharge medications: metformin 500 mg twice daily.\nfollow-up: see the clinic in 3 days.")
     pts = extract_points(parse_letter(raw))
     assert {"medication", "follow_up"} <= {p.kind for p in pts}
+
+
+def test_markdown_transcript_is_parsed_like_the_letter():
+    from teachback.ocr import clean_transcript
+
+    raw = "```\n**DISCHARGE MEDICATIONS:**\n- NEW: Prednisone 40 mg PO once daily for 5 days.\n\n## FOLLOW-UP:\n* See your doctor within 3 days.\n```"
+    pts = extract_points(parse_letter(clean_transcript(raw)))
+    assert {p.kind for p in pts} == {"medication", "follow_up"}
+
+
+def test_phone_photo_is_shrunk(tmp_path):
+    import io
+
+    Image = pytest.importorskip("PIL.Image")
+    from teachback.llm import _photo_as_jpeg
+
+    p = tmp_path / "big.png"
+    Image.new("RGBA", (4000, 3000)).save(p)
+    assert max(Image.open(io.BytesIO(_photo_as_jpeg(str(p)))).size) == 1800

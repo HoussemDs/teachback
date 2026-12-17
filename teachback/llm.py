@@ -63,10 +63,8 @@ class OpenAICompatBackend:
         return extract_json(text)
 
     def transcribe_image(self, image_path: str) -> str:
-        with open(image_path, "rb") as f:
-            b64 = base64.b64encode(f.read()).decode()
-        ext = os.path.splitext(image_path)[1].lstrip(".").lower() or "png"
-        ext = "jpeg" if ext == "jpg" else ext
+        b64 = base64.b64encode(_photo_as_jpeg(image_path)).decode()
+        ext = "jpeg"
         content = [
             {"type": "text", "text": "Transcribe this hospital discharge letter exactly, line by line, keeping headings, numbers and medicine names. Output only the text."},
             {"type": "image_url", "image_url": {"url": f"data:image/{ext};base64,{b64}"}},
@@ -82,6 +80,20 @@ class OpenAICompatBackend:
             return True, "Connected. Models served: " + ", ".join(ids[:8])
         except Exception as e:  # noqa: BLE001
             return False, f"Could not reach {self.base_url}: {e}"
+
+
+def _photo_as_jpeg(path: str, max_side: int = 1800) -> bytes:
+    """Turn a phone photo upright and shrink it before sending it to the model."""
+    import io
+
+    from PIL import Image, ImageOps
+
+    with Image.open(path) as original:
+        img = ImageOps.exif_transpose(original).convert("RGB")
+    img.thumbnail((max_side, max_side))
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=90)
+    return buf.getvalue()
 
 
 def strip_thinking(text: str) -> str:

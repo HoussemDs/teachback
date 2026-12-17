@@ -6,11 +6,24 @@ Order of preference:
 """
 from __future__ import annotations
 
+import re
+
+
+def clean_transcript(text: str) -> str:
+    """Vision models answer in markdown; the letter parser wants plain lines."""
+    out = []
+    for line in text.splitlines():
+        if line.strip().startswith("```"):
+            continue
+        line = re.sub(r"^\s*(?:#{1,6}\s+|[-*\u2022]\s+)", "", line)
+        out.append(line.replace("**", "").replace("__", "").rstrip())
+    return "\n".join(out).strip()
+
 
 def image_to_text(path: str, backend=None) -> tuple[str, str]:
     if backend is not None:
         try:
-            text = backend.transcribe_image(path)
+            text = clean_transcript(backend.transcribe_image(path))
             if text.strip():
                 return text, f"Read by {backend.model}"
         except Exception as e:  # noqa: BLE001
