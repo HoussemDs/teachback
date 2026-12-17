@@ -1,0 +1,29 @@
+SYNTHETIC EXAMPLE LETTER. NOT A REAL PATIENT. WRITTEN FOR THE TEACHBACK DEMO.
+
+DISCHARGE SUMMARY - HOSPITAL MEDICINE
+Patient: Grace Notreal, 77 years
+Discharge date: 12/01/2026
+
+DIAGNOSIS:
+Community-acquired pneumonia, right lower lobe.
+Atrial fibrillation on anticoagulation.
+
+DISCHARGE MEDICATIONS:
+NEW: Amoxicillin-clavulanate 875 mg PO twice daily for 5 more days. Finish all doses even if you feel better.
+NEW: Azithromycin 250 mg PO once daily for 3 more days.
+CONTINUE: Warfarin 5 mg PO daily. Antibiotics can change your INR.
+CONTINUE: Diltiazem 120 mg PO daily.
+
+INSTRUCTIONS:
+Rest and drink plenty of fluids unless told otherwise.
+Do not drink alcohol while taking antibiotics and warfarin.
+
+FOLLOW-UP:
+INR blood test in 3 days at the anticoagulation clinic.
+Primary care doctor in 1 week.
+Repeat chest x-ray in 6 weeks.
+
+WHEN TO SEEK HELP:
+Call your doctor if your fever returns above 100.4 F or your cough gets worse.
+Call your doctor if you notice unusual bruising, blood in your urine, or black stools.
+Call 911 if you have trouble breathing, chest pain, or coughing up blood.

@@ -1,0 +1,36 @@
+SYNTHETIC EXAMPLE LETTER. NOT A REAL PATIENT. WRITTEN FOR THE TEACHBACK DEMO.
+
+DISCHARGE SUMMARY
+Patient: Maria Testcase, 71 years
+Admission date: 03/11/2026
+Discharge date: 03/15/2026
+Attending: Dr. A. Fictional, Cardiology
+
+DIAGNOSIS:
+Acute decompensated heart failure with reduced ejection fraction (EF 30%).
+Hypertension.
+
+HOSPITAL COURSE:
+Patient presented with dyspnea on exertion, orthopnea and bilateral lower extremity edema. Treated with IV diuresis with good response. Weight decreased from 82 kg to 77 kg.
+
+DISCHARGE MEDICATIONS:
+NEW: Furosemide 40 mg PO daily in the morning.
+CHANGED: Lisinopril increased from 10 mg to 20 mg PO daily.
+CONTINUE: Metoprolol succinate 50 mg PO daily.
+CONTINUE: Atorvastatin 40 mg PO at bedtime.
+STOPPED: Ibuprofen. Do not take ibuprofen or other NSAIDs, they worsen heart failure.
+
+DIET AND ACTIVITY:
+Low sodium diet, less than 2 g of sodium per day.
+Limit fluids to 1.5 liters per day.
+Weigh yourself every morning after urinating and before breakfast. Write it down.
+Walk daily as tolerated. No heavy lifting over 10 lbs for 2 weeks.
+
+FOLLOW-UP:
+Cardiology clinic with Dr. A. Fictional in 7 days.
+Blood test (BMP) in 1 week to check kidney function and potassium.
+
+WHEN TO SEEK HELP:
+Call your doctor if your weight goes up more than 2 lbs in one day or 5 lbs in one week.
+Call your doctor if your legs or ankles swell more or you feel dizzy when standing.
+Call 911 if you have chest pain, severe shortness of breath, or you faint.

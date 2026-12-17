@@ -1,0 +1,24 @@
+SYNTHETIC EXAMPLE LETTER. NOT A REAL PATIENT. WRITTEN FOR THE TEACHBACK DEMO.
+
+EMERGENCY DEPARTMENT DISCHARGE
+Patient: Lena Exemplar, 29 years
+Discharge date: 10/09/2026
+
+DIAGNOSIS:
+Moderate asthma exacerbation triggered by viral upper respiratory infection.
+
+DISCHARGE MEDICATIONS:
+NEW: Prednisone 40 mg PO once daily for 5 days. Take with food.
+CHANGED: Fluticasone inhaler replaced by fluticasone-salmeterol 250/50 one inhalation twice daily. Rinse your mouth after each use.
+CONTINUE: Albuterol inhaler 2 puffs every 4 hours as needed for wheezing or shortness of breath.
+
+INSTRUCTIONS:
+Avoid smoke, including cigarettes and wood fires.
+Use your spacer with the albuterol inhaler.
+
+FOLLOW-UP:
+See your primary care doctor within 3 days.
+
+WHEN TO SEEK HELP:
+Call your doctor if you need albuterol more often than every 4 hours.
+Call 911 if your lips or fingernails turn blue, or you cannot speak in full sentences.

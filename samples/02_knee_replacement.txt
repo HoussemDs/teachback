@@ -1,0 +1,33 @@
+SYNTHETIC EXAMPLE LETTER. NOT A REAL PATIENT. WRITTEN FOR THE TEACHBACK DEMO.
+
+DISCHARGE INSTRUCTIONS - ORTHOPEDIC SURGERY
+Patient: John Sampleton, 64 years
+Procedure: Right total knee arthroplasty (TKA) on 05/02/2026
+Discharge date: 05/04/2026
+
+DISCHARGE MEDICATIONS:
+NEW: Apixaban 2.5 mg PO twice daily for 14 days to prevent blood clots.
+NEW: Oxycodone 5 mg PO every 6 hours as needed for severe pain.
+NEW: Acetaminophen 1000 mg PO every 8 hours. Do not take more than 3000 mg in 24 hours.
+NEW: Docusate 100 mg PO twice daily while taking oxycodone.
+STOPPED: Naproxen. Do not take naproxen while on apixaban because of bleeding risk.
+CONTINUE: Amlodipine 5 mg PO daily.
+
+WOUND CARE:
+Keep the incision clean and dry.
+You may shower 48 hours after surgery. Do not soak in a bath or pool for 4 weeks.
+Do not apply creams or powders to the incision.
+
+ACTIVITY:
+Use your walker at all times for 2 weeks.
+Do your home physical therapy exercises 3 times a day.
+Do not drive while taking oxycodone.
+
+FOLLOW-UP:
+Orthopedic clinic in 2 weeks for staple removal.
+Physical therapy starts in 3 days.
+
+WHEN TO SEEK HELP:
+Call your surgeon if you have a fever over 101.5 F, redness, or drainage from the incision.
+Call your surgeon if you have new pain or swelling in your calf.
+Call 911 if you have chest pain or sudden shortness of breath.

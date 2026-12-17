@@ -1,0 +1,5 @@
+gradio>=5.0
+requests>=2.31
+# Optional: read letter photos on CPU when no vision model is connected
+# rapidocr>=3.0
+# onnxruntime>=1.17

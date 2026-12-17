@@ -1,0 +1,123 @@
+{
+  "engine": "mock model that injects wrong doses, dropped warnings, fake citations and invented drugs",
+  "letters": {
+    "01_heart_failure": {
+      "safety_points": 14,
+      "high_priority_points": 8,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 100.0,
+      "plan_sentences": 17,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 17,
+      "model_sentences_rejected": 4,
+      "reject_reasons": [
+        "lost a warning word (do not / stop / avoid)",
+        "medicine not in cited line: warfarin",
+        "no valid citation",
+        "number not in source: 10",
+        "number not in source: 80"
+      ],
+      "grade_letter": 5.8,
+      "grade_plan": 4.6,
+      "jargon_letter": 14,
+      "jargon_plan": 0,
+      "engine": "mock-with-injected-errors @ http://127.0.0.1:44025/v1",
+      "seconds": 0.0,
+      "model_calls": 6
+    },
+    "02_knee_replacement": {
+      "safety_points": 17,
+      "high_priority_points": 11,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 100.0,
+      "plan_sentences": 17,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 17,
+      "model_sentences_rejected": 4,
+      "reject_reasons": [
+        "lost a warning word (do not / stop / avoid)",
+        "medicine not in cited line: warfarin",
+        "no valid citation",
+        "number not in source: 10",
+        "number not in source: 4.5"
+      ],
+      "grade_letter": 5.5,
+      "grade_plan": 5.1,
+      "jargon_letter": 8,
+      "jargon_plan": 0,
+      "engine": "mock-with-injected-errors @ http://127.0.0.1:44025/v1",
+      "seconds": 0.0,
+      "model_calls": 10
+    },
+    "03_diabetes_insulin": {
+      "safety_points": 11,
+      "high_priority_points": 5,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 100.0,
+      "plan_sentences": 12,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 11,
+      "model_sentences_rejected": 4,
+      "reject_reasons": [
+        "medicine not in cited line: warfarin",
+        "no valid citation",
+        "number not in source: 10",
+        "number not in source: 20",
+        "number not in source: 3"
+      ],
+      "grade_letter": 7.0,
+      "grade_plan": 6.2,
+      "jargon_letter": 5,
+      "jargon_plan": 1,
+      "engine": "mock-with-injected-errors @ http://127.0.0.1:44025/v1",
+      "seconds": 0.0,
+      "model_calls": 16
+    },
+    "04_asthma": {
+      "safety_points": 8,
+      "high_priority_points": 5,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 100.0,
+      "plan_sentences": 9,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 9,
+      "model_sentences_rejected": 3,
+      "reject_reasons": [
+        "medicine not in cited line: warfarin",
+        "no valid citation",
+        "number not in source: 10",
+        "number not in source: 80"
+      ],
+      "grade_letter": 8.7,
+      "grade_plan": 6.8,
+      "jargon_letter": 2,
+      "jargon_plan": 0,
+      "engine": "mock-with-injected-errors @ http://127.0.0.1:44025/v1",
+      "seconds": 0.0,
+      "model_calls": 23
+    },
+    "05_pneumonia_warfarin": {
+      "safety_points": 12,
+      "high_priority_points": 6,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 100.0,
+      "plan_sentences": 14,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 14,
+      "model_sentences_rejected": 3,
+      "reject_reasons": [
+        "medicine not in cited line: warfarin",
+        "no valid citation",
+        "number not in source: 10",
+        "number not in source: 1750"
+      ],
+      "grade_letter": 6.9,
+      "grade_plan": 5.7,
+      "jargon_letter": 8,
+      "jargon_plan": 2,
+      "engine": "mock-with-injected-errors @ http://127.0.0.1:44025/v1",
+      "seconds": 0.0,
+      "model_calls": 30
+    }
+  }
+}

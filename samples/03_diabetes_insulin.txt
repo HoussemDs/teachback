@@ -1,0 +1,29 @@
+SYNTHETIC EXAMPLE LETTER. NOT A REAL PATIENT. WRITTEN FOR THE TEACHBACK DEMO.
+
+DISCHARGE SUMMARY - INTERNAL MEDICINE
+Patient: Samir Placeholder, 58 years
+Discharge date: 08/21/2026
+
+DIAGNOSIS:
+Type 2 diabetes mellitus, uncontrolled, with hyperglycemia (HbA1c 10.8%).
+
+DISCHARGE MEDICATIONS:
+NEW: Insulin glargine 10 units subcutaneously at bedtime.
+CONTINUE: Metformin 1000 mg PO twice daily with meals.
+STOPPED: Glipizide. Stop glipizide because it can cause low blood sugar together with insulin.
+
+BLOOD SUGAR CHECKS:
+Check your blood sugar before breakfast and at bedtime every day.
+Keep a log of your readings and bring it to your appointment.
+
+LOW BLOOD SUGAR (HYPOGLYCEMIA):
+Signs: shaking, sweating, fast heartbeat, confusion.
+If your sugar is below 70 mg/dL, eat 15 g of fast sugar (4 glucose tablets or half a cup of juice) and check again after 15 minutes.
+
+FOLLOW-UP:
+Diabetes educator in 1 week to review insulin injection technique.
+Primary care doctor in 2 weeks.
+
+WHEN TO SEEK HELP:
+Call your doctor if your blood sugar is above 300 mg/dL two times in a row.
+Call 911 if you are confused, cannot eat or drink, or your sugar stays below 70 after treatment.
