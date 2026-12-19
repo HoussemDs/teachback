@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TeachBack</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">T</span><span>TeachBack</span></div>
+  <button id="helpBtn" class="help-btn" data-i="help"></button>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<nav id="nav" class="nav" hidden>
+  <button data-go="plan"><span class="ico" aria-hidden="true">&#128203;</span><span data-i="nav_plan"></span></button>
+  <button data-go="today"><span class="ico" aria-hidden="true">&#9200;</span><span data-i="nav_today"></span></button>
+  <button data-go="quiz"><span class="ico" aria-hidden="true">&#10004;</span><span data-i="nav_quiz"></span></button>
+  <button data-go="more"><span class="ico" aria-hidden="true">&#9881;</span><span data-i="nav_more"></span></button>
+</nav>
+
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+  window.onerror = function (msg, src, line) {
+    var m = document.getElementById("main");
+    if (m) m.innerHTML = '<div class="card red"><h2>Something went wrong</h2><p>' +
+      String(msg).replace(/</g, "&lt;") + '</p><p class="small">' + String(src).split("/").pop() + ':' + line +
+      '</p><button class="btn" onclick="location.reload()">Try again</button></div>';
+  };
+</script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

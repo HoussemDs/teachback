@@ -1,0 +1,8 @@
+.tools/
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+app/src/main/python/teachback/
+app/src/main/assets/samples/
