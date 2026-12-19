@@ -22,7 +22,7 @@ class OpenAICompatBackend:
     base_url: str = os.environ.get("TEACHBACK_BASE_URL", "http://localhost:11434/v1")
     model: str = os.environ.get("TEACHBACK_MODEL", "medgemma2-e4b")
     api_key: str = os.environ.get("TEACHBACK_API_KEY", "none")
-    timeout: float = float(os.environ.get("TEACHBACK_TIMEOUT", "600"))
+    timeout: float = float(os.environ.get("TEACHBACK_TIMEOUT", "90"))
     temperature: float = 0.2
     calls: int = 0
     seconds: float = 0.0
