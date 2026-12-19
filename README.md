@@ -2,9 +2,17 @@
 
 **Discharge letters patients understand, and proof that they did.**
 
-TeachBack turns a hospital discharge letter into a plain-language care plan where every sentence links to the exact line of the letter it came from. Then it runs a short teach-back quiz to find what the patient did not understand, before they leave the ward. It runs offline on a small open medical model (MedGemma 2 E4B), so the letter never leaves the device.
+TeachBack turns a hospital discharge letter into a plain-language care plan where every sentence links to the exact line of the letter it came from. Then it runs a short teach-back quiz to find what the patient did not understand, before they leave the ward. It runs offline on small open models: MedGemma 2 E4B on a computer, Qwen2.5 1.5B inside the Android app. The letter never leaves the device.
+
+The Android app is built for older patients in Canada and the USA: large text and buttons, English, French (Canada) and Spanish (US), read-aloud on every card, spoken answers, today's doses with reminders, and a one-tap Help button for 911, 811 and Poison Control.
 
 GenHacks 2026, Healthcare and Environmental track.
+
+## Try it on Android
+
+<img src="docs/qr_apk.png" width="180" alt="QR code: download the TeachBack APK">
+
+Scan with an Android phone (Android 8 or newer), or open [TeachBack.apk](https://github.com/HoussemDs/teachback/releases/latest/download/TeachBack.apk). Allow "install unknown apps" when asked. The app works at once without the AI. For simpler words and French or Spanish plans, open **More** and download the AI (1.6 GB, once, Wi-Fi recommended). After that it runs fully offline.
 
 ## The problem
 
@@ -49,7 +57,7 @@ flowchart LR
     C --> I[FHIR MedicationRequest bundle]
 ```
 
-The model sits behind any OpenAI-compatible server (Ollama, llama.cpp's llama-server, vLLM), so the same code runs MedGemma 2 E4B on a laptop or phone-class CPU, the 26B MoE on a free Kaggle GPU, or no model at all (rules-only mode, which still gives a cited plan and the quiz).
+The model sits behind any OpenAI-compatible server (Ollama, llama.cpp's llama-server, vLLM), so the same code runs MedGemma 2 E4B on a laptop CPU or a free Kaggle GPU, any other small model, or no model at all (rules-only mode, which still gives a cited plan and the quiz).
 
 | Module | Job |
 |---|---|
@@ -61,6 +69,11 @@ The model sits behind any OpenAI-compatible server (Ollama, llama.cpp's llama-se
 | `teachback/fhir.py` | FHIR R4 MedicationRequest bundle |
 | `teachback/pipeline.py` | One `run()` call returns everything as a dict, reusable by other front ends |
 | `app.py` | Gradio interface |
+| `android/` | Android app: the same Python package through Chaquopy, a WebView screen (`assets/ui`), Kotlin bridge for voice, camera (ML Kit OCR), reminders and the on-device model (LiteRT-LM) |
+
+### The phone app
+
+The Android app runs the same `teachback` package. The rules plan shows in under a second; the on-device model then rewrites one section at a time and each card updates as its section passes the grounding checks. The model loads only when a plan asks for it, runs on the CPU, frees its memory after each plan, when the camera opens and when the app leaves the screen, and stops if the phone reports a severe thermal state. An earlier build ran the model on the GPU at app start: with the camera open, the test phone froze and shut down. That is why it is CPU only.
 
 ## Results
 
@@ -70,7 +83,21 @@ All numbers below come from `python eval/evaluate.py` on the five synthetic lett
 
 **Adversarial test:** a mock model (`tests/mock_llm_server.py`) answers like a careless small model: it doubles a dose, flips "do not take ibuprofen" into "you can take ibuprofen", cites a line that does not exist and invents "take warfarin 10 mg". Every one of these sentences was blocked (18 across the 5 letters) and none reached the plan. See `eval/results_mock_adversarial.md`.
 
-**MedGemma 2 E4B** (UD-Q4_K_XL, Ollama, Kaggle T4 x2, thinking disabled): 100% of safety points covered by the model's own sentences, 3 of 111 model sentences blocked by the grounding checks, median reading grade 6.9 to 4.3, median 17 seconds per letter. See `eval/results.md`.
+**MedGemma 2 E4B** (UD-Q4_K_XL, Ollama, Kaggle T4 x2, thinking disabled, after the prompt fix): the model's own sentences covered 100% of safety points on 4 of 5 letters and 64.3% on the heart failure letter; 9 of 102 model sentences were blocked by the grounding checks; median reading grade of the plan 4.9 (letters 6.9); median 16 seconds per letter, but 296 seconds for the heart failure letter. Final coverage stays 100% on every letter because blocked or missing points are filled from the rules. See `eval/results.md`.
+
+**Small models for the phone**, same five letters, same checks, Kaggle T4, Q4 through Ollama (`eval/kaggle_out/`):
+
+| Model | Safety points covered by the model (mean %) | Model sentences blocked | Median plan grade | Median seconds per letter |
+|---|---|---|---|---|
+| MedGemma 2 E4B | 92.9 | 9 of 102 | 4.9 | 16.0 |
+| Qwen2.5 1.5B | 98.8 | 0 of 55 | 5.5 | 3.5 |
+| LFM3 1.7B | 63.2 | 12 of 60 | 6.0 | 5.0 |
+| OpenMed Qwen3 1.7B Clinical | 36.1 | 1 of 26 | 5.2 | 4.2 |
+| Gemma 3 1B | 11.8 | 33 of 43 | 5.5 | 11.7 |
+
+Qwen2.5 1.5B was the only model under 2 GB with no blocked sentence, so the Android app uses it (Apache 2.0, LiteRT-LM q8 file, 1.6 GB). Gemma 3 1B letters where the model produced nothing usable count as 0.
+
+**On a real phone** (Xiaomi Redmi Note 14, MediaTek Helio G99, 6 GB RAM, Android 16, Qwen2.5 1.5B q8 on CPU, 4 threads, 19 December 2026): heart failure letter in 220 to 230 seconds, 6 model calls, 13 model sentences accepted, 0 blocked, 100% of safety points covered by the model, plan grade 4.5 (letter 5.8), medical jargon words 14 to 1. Battery temperature rose from 29.6 to 34.9 C; free memory never went under 2.2 GB. One phone and one letter: treat these as a first measurement, not a benchmark.
 
 **Photos:** the five letters drawn as slightly rotated images and read by MedGemma 2: every number in each letter was read back and all 22 medicines were found. These are clean synthetic images, not real phone photos. Reproduce with `python eval/photo_test.py --out out` against a running model server.
 
@@ -106,6 +133,15 @@ TEACHBACK_BASE_URL=http://localhost:8080/v1 TEACHBACK_MODEL=medgemma2-e4b python
 
 In the app, pick "Local model server" as the engine and press "Test connection".
 
+### Build the Android app
+
+The app needs JDK 17 and the Android SDK (API 35). Gradle copies `teachback/*.py` and `samples/*.txt` into the app before each build.
+```bash
+cd android
+./gradlew assembleDebug    # or a local Gradle 8.14: gradle assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
 ### On a free Kaggle or Colab GPU
 
 Open `notebooks/teachback_kaggle_gpu.ipynb`. It installs Ollama, pulls MedGemma 2 E4B and runs the evaluation. Set `RUN_APP = True` to also start the app with a public Gradio link.
@@ -128,15 +164,16 @@ pytest -q
 
 ## Built with
 
-Python, Gradio, MedGemma 2 E4B (Google, HAI-DEF terms), Gemma 4 architecture, llama.cpp and Ollama for local inference, the OpenAI-compatible chat API, FHIR R4, RapidOCR (optional), pytest. AI coding assistance: Claude (Anthropic) helped write and test the code, as the GenHacks rules ask entrants to disclose.
+Python, Gradio, MedGemma 2 E4B (Google, HAI-DEF terms), Gemma 4 architecture, llama.cpp and Ollama for local inference, the OpenAI-compatible chat API, FHIR R4, RapidOCR (optional), pytest. Android: Kotlin, Chaquopy (Python on Android), LiteRT-LM with Qwen2.5 1.5B Instruct (Apache 2.0), Google ML Kit text recognition, Android TextToSpeech and speech recognition. AI coding assistance: Claude (Anthropic) helped write and test the code, as the GenHacks rules ask entrants to disclose.
 
 ## What is next
 
 - Run the 5-question quiz with real readers, original letter versus TeachBack plan, and report the change.
-- Android build with MedGemma 2 E4B through LiteRT-LM, fully offline.
-- Read-aloud and voice answers for patients who cannot read the letter.
+- Make the phone faster: about 4 minutes per letter on a mid-range phone is too long. Fewer, shorter model calls are the first step.
+- Translate the rules-based sentences and the quiz into French and Spanish, so they do not depend on the model.
+- Test with a real photo of a printed letter, and with older adults.
 - The same pipeline can drive a follow-up phone call after discharge: the checklist and quiz are already structured data.
 
 ## License
 
-Code: MIT. MedGemma 2 weights: Health AI Developer Foundations terms of use.
+Code: MIT. MedGemma 2 weights: Health AI Developer Foundations terms of use. Qwen2.5 1.5B Instruct weights: Apache 2.0 (downloaded by the app from huggingface.co/litert-community, not bundled).

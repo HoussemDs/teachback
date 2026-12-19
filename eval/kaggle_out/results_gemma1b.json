@@ -1,0 +1,130 @@
+{
+  "engine": "gemma1b @ http://127.0.0.1:11434/v1",
+  "letters": {
+    "01_heart_failure": {
+      "safety_points": 14,
+      "high_priority_points": 8,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 35.7,
+      "plan_sentences": 16,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 5,
+      "model_sentences_rejected": 4,
+      "reject_reasons": [
+        "no valid citation",
+        "number not in source: 24",
+        "number not in source: 34"
+      ],
+      "grade_letter": 5.8,
+      "grade_plan": 3.9,
+      "jargon_letter": 14,
+      "jargon_plan": 0,
+      "engine": "gemma1b @ http://127.0.0.1:11434/v1",
+      "seconds": 23.1,
+      "model_calls": 5
+    },
+    "02_knee_replacement": {
+      "safety_points": 17,
+      "high_priority_points": 11,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 23.5,
+      "plan_sentences": 24,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 4,
+      "model_sentences_rejected": 12,
+      "reject_reasons": [
+        "lost a warning word (do not / stop / avoid)",
+        "number not in source: 10",
+        "number not in source: 11",
+        "number not in source: 12",
+        "number not in source: 13",
+        "number not in source: 14",
+        "number not in source: 27",
+        "number not in source: 31",
+        "number not in source: 32",
+        "number not in source: 33",
+        "number not in source: 9"
+      ],
+      "grade_letter": 5.5,
+      "grade_plan": 4.5,
+      "jargon_letter": 8,
+      "jargon_plan": 1,
+      "engine": "gemma1b @ http://127.0.0.1:11434/v1",
+      "seconds": 10.3,
+      "model_calls": 9
+    },
+    "03_diabetes_insulin": {
+      "safety_points": 11,
+      "high_priority_points": 5,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 0.0,
+      "plan_sentences": 14,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 1,
+      "model_sentences_rejected": 5,
+      "reject_reasons": [
+        "number not in source: 11",
+        "number not in source: 12",
+        "number not in source: 13",
+        "number not in source: 24",
+        "number not in source: 28"
+      ],
+      "grade_letter": 7.0,
+      "grade_plan": 6.2,
+      "jargon_letter": 5,
+      "jargon_plan": 0,
+      "engine": "gemma1b @ http://127.0.0.1:11434/v1",
+      "seconds": 15.1,
+      "model_calls": 14
+    },
+    "04_asthma": {
+      "safety_points": 8,
+      "high_priority_points": 5,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": null,
+      "plan_sentences": 12,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 0,
+      "model_sentences_rejected": 3,
+      "reject_reasons": [
+        "number not in source: 16",
+        "number not in source: 20",
+        "number not in source: 23"
+      ],
+      "grade_letter": 8.7,
+      "grade_plan": 6.9,
+      "jargon_letter": 2,
+      "jargon_plan": 0,
+      "engine": "gemma1b @ http://127.0.0.1:11434/v1",
+      "seconds": 11.7,
+      "model_calls": 19
+    },
+    "05_pneumonia_warfarin": {
+      "safety_points": 12,
+      "high_priority_points": 6,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": null,
+      "plan_sentences": 16,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 0,
+      "model_sentences_rejected": 9,
+      "reject_reasons": [
+        "no valid citation",
+        "number not in source: 12",
+        "number not in source: 13",
+        "number not in source: 14",
+        "number not in source: 15",
+        "number not in source: 18",
+        "number not in source: 22",
+        "number not in source: 27"
+      ],
+      "grade_letter": 6.9,
+      "grade_plan": 5.5,
+      "jargon_letter": 8,
+      "jargon_plan": 2,
+      "engine": "gemma1b @ http://127.0.0.1:11434/v1",
+      "seconds": 6.0,
+      "model_calls": 24
+    }
+  }
+}

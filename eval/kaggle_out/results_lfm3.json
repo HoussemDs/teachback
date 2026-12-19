@@ -1,0 +1,110 @@
+{
+  "engine": "lfm3 @ http://127.0.0.1:11434/v1",
+  "letters": {
+    "01_heart_failure": {
+      "safety_points": 14,
+      "high_priority_points": 8,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 78.6,
+      "plan_sentences": 19,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 14,
+      "model_sentences_rejected": 0,
+      "reject_reasons": [],
+      "grade_letter": 5.8,
+      "grade_plan": 4.7,
+      "jargon_letter": 14,
+      "jargon_plan": 7,
+      "engine": "lfm3 @ http://127.0.0.1:11434/v1",
+      "seconds": 32.8,
+      "model_calls": 6
+    },
+    "02_knee_replacement": {
+      "safety_points": 17,
+      "high_priority_points": 11,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 35.3,
+      "plan_sentences": 23,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 6,
+      "model_sentences_rejected": 6,
+      "reject_reasons": [
+        "number not in source: 17",
+        "number not in source: 18",
+        "number not in source: 19",
+        "number not in source: 22",
+        "number not in source: 23",
+        "number not in source: 24"
+      ],
+      "grade_letter": 5.5,
+      "grade_plan": 4.5,
+      "jargon_letter": 8,
+      "jargon_plan": 1,
+      "engine": "lfm3 @ http://127.0.0.1:11434/v1",
+      "seconds": 4.1,
+      "model_calls": 10
+    },
+    "03_diabetes_insulin": {
+      "safety_points": 11,
+      "high_priority_points": 5,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 72.7,
+      "plan_sentences": 12,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 9,
+      "model_sentences_rejected": 0,
+      "reject_reasons": [],
+      "grade_letter": 7.0,
+      "grade_plan": 6.0,
+      "jargon_letter": 5,
+      "jargon_plan": 2,
+      "engine": "lfm3 @ http://127.0.0.1:11434/v1",
+      "seconds": 4.3,
+      "model_calls": 15
+    },
+    "04_asthma": {
+      "safety_points": 8,
+      "high_priority_points": 5,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 62.5,
+      "plan_sentences": 13,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 6,
+      "model_sentences_rejected": 3,
+      "reject_reasons": [
+        "number not in source: 11",
+        "number not in source: 12",
+        "number not in source: 13"
+      ],
+      "grade_letter": 8.7,
+      "grade_plan": 6.3,
+      "jargon_letter": 2,
+      "jargon_plan": 0,
+      "engine": "lfm3 @ http://127.0.0.1:11434/v1",
+      "seconds": 5.0,
+      "model_calls": 21
+    },
+    "05_pneumonia_warfarin": {
+      "safety_points": 12,
+      "high_priority_points": 6,
+      "coverage_final_pct": 100.0,
+      "coverage_by_model_pct": 66.7,
+      "plan_sentences": 17,
+      "sentences_with_citation_pct": 100.0,
+      "model_sentences_accepted": 13,
+      "model_sentences_rejected": 3,
+      "reject_reasons": [
+        "number not in source: 27",
+        "number not in source: 28",
+        "number not in source: 29"
+      ],
+      "grade_letter": 6.9,
+      "grade_plan": 6.0,
+      "jargon_letter": 8,
+      "jargon_plan": 4,
+      "engine": "lfm3 @ http://127.0.0.1:11434/v1",
+      "seconds": 6.1,
+      "model_calls": 27
+    }
+  }
+}

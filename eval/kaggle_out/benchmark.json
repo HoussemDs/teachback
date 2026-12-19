@@ -1,0 +1,45 @@
+{
+  "model": "q4",
+  "workers": 4,
+  "seed": 0,
+  "MTSamples": {
+    "notes_scanned": 108,
+    "parsed_pct": 65.7,
+    "n": 30,
+    "failed": 0,
+    "grade_source": 10.1,
+    "grade_raw": 3.0,
+    "grade_teachback": 3.8,
+    "seconds_raw": 12.2,
+    "seconds_teachback": 56.3,
+    "coverage": 100.0,
+    "pct_new_numbers_raw": 10.0,
+    "pct_new_numbers_teachback": 0.0,
+    "model_sentences_accepted": 838,
+    "model_sentences_blocked": 122
+  },
+  "Asclepius": {
+    "notes_scanned": 3000,
+    "parsed_pct": 61.9,
+    "n": 30,
+    "failed": 0,
+    "grade_source": 12.5,
+    "grade_raw": 3.4,
+    "grade_teachback": 5.1,
+    "seconds_raw": 7.9,
+    "seconds_teachback": 30.8,
+    "coverage": 100.0,
+    "pct_new_numbers_raw": 10.0,
+    "pct_new_numbers_teachback": 0.0,
+    "model_sentences_accepted": 618,
+    "model_sentences_blocked": 91
+  },
+  "PLABA": {
+    "n": 30,
+    "failed": 0,
+    "grade_source": 16.4,
+    "grade_human": 13.9,
+    "grade_raw": 3.9,
+    "seconds_raw": 6.1
+  }
+}

@@ -17,6 +17,14 @@ Private Kaggle notebook `teachback-models-and-benchmark`, T4 x2, 90 minute cap. 
 
 Results have not been read yet. A model that fails to load in Ollama prints "failed" in the log and the run continues.
 
+## Phone app redesign, 19 December 2026
+- The Android app is now a WebView screen (`android/app/src/main/assets/ui/`) with a Kotlin bridge (`Bridge.kt`, `Reminders.kt`). It has large text, big buttons, EN / FR-CA / ES-US, read-aloud (Android TTS), spoken quiz answers, today's doses with ticks, dose alarms with a "Taken" button, a Help button (911, 811, Poison Control), and a Helper download screen with pause, Wi-Fi and free-space checks.
+- The model runs GPU first, then CPU. It loads at launch. The rules plan shows at once, and each section is replaced as the model finishes it (`on_section`, `keep_going` in `plan.py`).
+- Debug APK builds locally and runs on a Xiaomi Redmi Note 14 (24117RN76G, MediaTek Helio G99 MT6789, 6 GB RAM, Android 16), installed over Wi-Fi adb.
+- Measured on that phone, 19 December 2026, Qwen2.5 1.5B q8 on CPU (4 threads): the small AI test answered in 18 s including model load. Heart failure letter: 220 s, 6 model calls, 13 model sentences accepted, 0 rejected, model coverage 100%. Battery temperature went from 29.6 to 33.1 C; free memory never dropped below 2.2 GB.
+- An earlier build loaded the model on the GPU at app start. With the camera open, the phone froze and switched itself off. The model now runs on CPU only, loads on demand, is released after each plan, when the camera opens and when the app leaves the screen, and stops if the phone reports a severe thermal state.
+- Without the Helper, the plan and quiz text stay in English (rules templates). The screens, voice, daily summary and reminders are translated.
+
 ## Next
 1. Download and read the outputs of that run (`kaggle kernels output`).
 2. The MedGemma numbers in the docs were measured before the prompt fix. Replace them with the `q4` numbers from this run.
