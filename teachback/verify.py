@@ -16,7 +16,7 @@ from .letter import Letter
 
 NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
 NEG_SRC = re.compile(r"\b(do not|don't|not|stop|stopped|avoid|never|no)\b", re.I)
-NEG_OUT = re.compile(r"\b(not|don't|do not|stop|avoid|never|no|without|instead)\b|n't\b|\bne\b|\bnicht\b|\bkein|\bnunca\b|\bno\b|\bpas\b|\barr[eê]t", re.I)
+NEG_OUT = re.compile(r"\b(not|don't|do not|stop|avoid|never|no|without|instead)\b|n't\b|\bne\b|\bnicht\b|\bkein|\bnunca\b|\bno\b|\bpas\b|\barr[eê]t|\bjamais\b|\b[ée]vite[zr]?\b|\bevit[ea]r?\b|\bdej[ea]r? de\b|\bsin\b|\bsans\b", re.I)
 
 # Common drug-name endings, to catch a medicine the model brings in from nowhere.
 DRUG_LIKE = re.compile(

@@ -136,7 +136,10 @@ def _verify_model_output(items, letter, points, lines, drugs) -> tuple[list[Plan
     return accepted, rejected
 
 
-def build_plan(letter: Letter, points: list[SafetyPoint], backend=None, language: str = "English", target_grade: int = 6) -> Plan:
+def build_plan(letter: Letter, points: list[SafetyPoint], backend=None, language: str = "English", target_grade: int = 6,
+               on_section=None, keep_going: bool = False) -> Plan:
+    """on_section(section) is called as each section is finished (for live updates on slow phones).
+    keep_going=True: a model error in one section keeps the rule sentences for it instead of raising."""
     groups = _group_lines(letter, points)
     drugs = drug_names(points)
     sections: list[PlanSection] = []
@@ -148,7 +151,19 @@ def build_plan(letter: Letter, points: list[SafetyPoint], backend=None, language
         if backend is None:
             sec.sentences = _rules_sentences(lines, points, "rules")
         else:
-            items = _ask_model(backend, title, lines, language, target_grade)
+            try:
+                items = _ask_model(backend, title, lines, language, target_grade)
+            except Exception:  # noqa: BLE001
+                if not keep_going:
+                    raise
+                items = []
+            if not items and keep_going:
+                sec.sentences = _rules_sentences(lines, points, "fallback")
+                sec.grade = fk_grade(" ".join(s.text for s in sec.sentences))
+                sections.append(sec)
+                if on_section:
+                    on_section(sec)
+                continue
             accepted, rejected = _verify_model_output(items, letter, points, lines, drugs)
             grade = fk_grade(" ".join(s.text for s in accepted)) if accepted else 99
             if accepted and grade > target_grade + 2 and language.lower() == "english":
@@ -176,5 +191,7 @@ def build_plan(letter: Letter, points: list[SafetyPoint], backend=None, language
             sec.sentences.sort(key=lambda s: min(s.lines) if s.lines else 0)
         sec.grade = fk_grade(" ".join(s.text for s in sec.sentences))
         sections.append(sec)
+        if on_section:
+            on_section(sec)
     engine = backend.name if backend is not None else "rules only (no model)"
     return Plan(sections, language, engine)

@@ -38,11 +38,13 @@ class Result:
         }
 
 
-def run(letter_text: str, backend=None, language: str = "English", target_grade: int = 6) -> Result:
+def run(letter_text: str, backend=None, language: str = "English", target_grade: int = 6,
+        on_section=None, keep_going: bool = False) -> Result:
     t0 = time.time()
     letter = parse_letter(letter_text)
     points = extract_points(letter)
-    plan = build_plan(letter, points, backend=backend, language=language, target_grade=target_grade)
+    plan = build_plan(letter, points, backend=backend, language=language, target_grade=target_grade,
+                      on_section=on_section, keep_going=keep_going)
     quiz = make_quiz(points, plan)
     metrics = compute_metrics(letter, points, plan)
     metrics["seconds"] = round(time.time() - t0, 1)
