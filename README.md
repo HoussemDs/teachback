@@ -8,6 +8,15 @@ The Android app is built for older patients in Canada and the USA: large text an
 
 GenHacks 2026, Healthcare and Environmental track.
 
+**Why this is different:** every sentence cites a line of the letter, a check blocks any number, medicine or "do not" that the line does not support, a quiz finds what the patient still misses, and all of it runs offline on a mid-range phone.
+
+**Results at a glance** (details and limits below):
+- On public clinical notes the same model with no checks put a number that is not in the source in 10% of items (3 of 30); TeachBack added none. That 0% is by design, since the same check gates and scores.
+- Source letters read at grade 10.1 and 12.5; TeachBack plans read at grade 3.8 and 5.1.
+- A mock model that doubles doses and invents warfarin: 18 of 18 bad sentences blocked (a unit test, not a miss rate).
+- One mid-range phone, one letter, fully offline: 220 to 230 seconds, 13 model sentences accepted, none rejected.
+- No clinician has reviewed the output yet.
+
 ## Try it on Android
 
 <img src="docs/qr_apk.png" width="180" alt="QR code: download the TeachBack APK">
