@@ -82,7 +82,7 @@ const I18N = {
     helper_anyway: "Download anyway",
     new_letter: "Start with a new letter",
     care_team: "For the care team",
-    voice_missing: "This phone has no voice for this language. Tap to install one.",
+    voice_missing: "This phone has no voice for this language. Android settings will open so you can install one.", mic_note: "Your phone may send your voice to Google unless the offline language pack is installed. You can also type your answer.",
     disclaimer: "TeachBack explains what your care team wrote. It does not give medical advice. If something looks wrong, ask your nurse or pharmacist.",
     demo: "Example letters are made up.",
   },
@@ -168,7 +168,7 @@ const I18N = {
     helper_anyway: "Télécharger quand même",
     new_letter: "Commencer avec une nouvelle lettre",
     care_team: "Pour l'équipe de soins",
-    voice_missing: "Ce téléphone n'a pas de voix pour cette langue. Touchez pour en installer une.",
+    voice_missing: "Ce téléphone n'a pas de voix pour cette langue. Les réglages Android vont s'ouvrir pour en installer une.", mic_note: "Votre téléphone peut envoyer votre voix à Google sans le pack de langue hors ligne. Vous pouvez aussi taper votre réponse.",
     disclaimer: "TeachBack explique ce que votre équipe de soins a écrit. Ce n'est pas un avis médical. Si quelque chose semble faux, demandez à votre infirmière ou à votre pharmacien.",
     demo: "Les lettres d'exemple sont inventées.",
   },
@@ -254,8 +254,29 @@ const I18N = {
     helper_anyway: "Descargar de todos modos",
     new_letter: "Empezar con una carta nueva",
     care_team: "Para el equipo médico",
-    voice_missing: "Este teléfono no tiene voz para este idioma. Toque para instalar una.",
+    voice_missing: "Este teléfono no tiene voz para este idioma. Se abrirán los ajustes de Android para instalar una.", mic_note: "Su teléfono puede enviar su voz a Google si no tiene el paquete de idioma sin conexión. También puede escribir su respuesta.",
     disclaimer: "TeachBack explica lo que escribió su equipo médico. No es un consejo médico. Si algo parece incorrecto, pregunte a su enfermera o farmacéutico.",
     demo: "Las cartas de ejemplo son inventadas.",
   },
 };
+
+// Turn written dosing shorthand into words a voice reads naturally ("5 mg" -> "5 milligrams").
+const SPEECH_WORDS = {
+  en: { mg: "milligrams", mcg: "micrograms", ug: "micrograms", g: "grams", kg: "kilograms", ml: "milliliters", l: "liters", lbs: "pounds", lb: "pounds", iu: "units", mmhg: "millimeters of mercury", bpm: "beats per minute", bid: "twice a day", tid: "three times a day", qid: "four times a day", qd: "once a day", qhs: "at bedtime", prn: "only when needed", po: "by mouth", am: "in the morning", pm: "in the evening", over: "over", percent: "percent", or: "or", per: "per" },
+  fr: { mg: "milligrammes", mcg: "microgrammes", ug: "microgrammes", g: "grammes", kg: "kilogrammes", ml: "millilitres", l: "litres", lbs: "livres", lb: "livres", iu: "unités", mmhg: "millimètres de mercure", bpm: "battements par minute", over: "sur", percent: "pour cent", per: "par" },
+  es: { mg: "miligramos", mcg: "microgramos", ug: "microgramos", g: "gramos", kg: "kilogramos", ml: "mililitros", l: "litros", lbs: "libras", lb: "libras", iu: "unidades", mmhg: "milímetros de mercurio", bpm: "latidos por minuto", over: "sobre", percent: "por ciento", per: "por" },
+};
+function speechText(text, tag) {
+  const w = SPEECH_WORDS[String(tag || "en").slice(0, 2).toLowerCase()] || SPEECH_WORDS.en;
+  let s = String(text || "");
+  s = s.replace(/\[\d+\]|\(\s*source[^)]*\)/gi, " ");                 // citation marks are for the eye
+  s = s.replace(/(\d)\s*\/\s*(\d)/g, `$1 ${w.over} $2`);               // 120/80
+  s = s.replace(/(\d)\s*%/g, `$1 ${w.percent}`);
+  s = s.replace(/(\d)\s*(mg|mcg|µg|ug|kg|g|ml|mL|l|L|lbs|lb|IU|mmHg|bpm)\b/g, (m, n, u) => `${n} ${w[u.toLowerCase().replace("µ", "u")] || u}`);
+  s = s.replace(/\b(mg|mcg|ml|mL|mmHg)\s*\/\s*(kg|dL|L|day|d)\b/g, (m, a, b) => `${w[a.toLowerCase()] || a} ${w.per} ${b}`);
+  if (w.bid) s = s.replace(/\bBP\b/g, "blood pressure").replace(/\bHR\b/g, "heart rate");
+  if (w.bid) s = s.replace(/\b(BID|TID|QID|QD|QHS|PRN|PO)\b/g, (m) => w[m.toLowerCase()]);
+  s = s.replace(/(\d)\.(\d)/g, "$1 point $2".replace("point", { en: "point", fr: "virgule", es: "coma" }[String(tag || "en").slice(0, 2).toLowerCase()] || "point"));
+  s = s.replace(/\s*[•·▪►]\s*/g, ". ").replace(/\s*[–—]\s*/g, ", ").replace(/[*_#`]/g, "");
+  return s.replace(/[ \t]+/g, " ").trim();
+}

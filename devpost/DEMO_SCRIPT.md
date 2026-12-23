@@ -4,7 +4,7 @@ Limit on Devpost: 3 minutes, YouTube or Vimeo, embedding allowed. Record the scr
 
 ## 0:00 to 0:20. The problem
 Screen: the raw heart failure letter.
-Say: "This is a real-looking discharge letter. Dyspnea, orthopnea, NSAIDs, BMP. In a 2026 study, even AI-simplified letters left more than half of the key points not fully understood. And a model can quietly change a dose. TeachBack fixes both."
+Say: "This is a synthetic discharge letter written for this project. Dyspnea, orthopnea, NSAIDs, BMP. In a 2026 study, even AI-simplified letters left more than half of the key points not fully understood. And a model can quietly change a dose. TeachBack fixes both."
 
 ## 0:20 to 1:05. The cited care plan
 Screen: pick "Heart Failure", engine "Local model server", press "Make my care plan".
@@ -27,7 +27,7 @@ Screen: For the nurse tab. "The nurse sees exactly which points this patient sti
 
 ## 2:20 to 2:50. Why it matters and what is next
 Screen: README architecture diagram or the metrics tab.
-Say: "TeachBack uses the teach-back method nurses already trust, a small open medical model that runs offline, and strict grounding so nothing is invented. Next: a reader study, an Android build, and a follow-up call two days after discharge using the same checklist."
+Say: "TeachBack uses the teach-back method nurses already trust, a small open medical model that runs offline, and strict grounding so nothing is invented. It already runs offline on a phone. Next: a reader study with real patients, and a follow-up call two days after discharge using the same checklist."
 End on the app title.
 
 ## Recording tips

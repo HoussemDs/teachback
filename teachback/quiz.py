@@ -155,10 +155,15 @@ def grade_choice(q: Question, given: str | None) -> Grade:
     return Grade(q.id, ok, given or "", fb)
 
 
+_NEGATED = re.compile(r"\b(not|never|no|without|wait|ignore|nothing|won't|wouldn't|don't|dont)\b|n't\b", re.I)
+
+
 def grade_free_text(q: Question, answer: str, backend=None) -> Grade:
     """Teach-back in the patient's own words. Keywords first; a model can judge when available."""
     a = (answer or "").lower()
     hit = any(k.lower() in a for k in q.keywords if k)
+    if q.kind == "warning" and _NEGATED.search(a):
+        hit = False  # "I would not call 911" contains the keyword but gets the answer wrong
     if backend is not None and answer.strip():
         try:
             verdict = backend.json(
@@ -167,7 +172,7 @@ def grade_free_text(q: Question, answer: str, backend=None) -> Grade:
                 max_tokens=200,
             ) or {}
             if isinstance(verdict.get("understood"), bool):
-                hit = verdict["understood"]
+                hit = verdict["understood"] and not (q.kind == "warning" and _NEGATED.search(a))
                 if not hit and verdict.get("missing"):
                     return Grade(q.id, False, answer, f"Let's go over this again: {verdict['missing']} {q.explain}")
         except Exception:  # noqa: BLE001 - fall back to keywords

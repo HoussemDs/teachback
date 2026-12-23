@@ -6,7 +6,9 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.StatFs
+import android.media.AudioAttributes
 import android.speech.tts.TextToSpeech
+import android.speech.tts.Voice
 import android.speech.tts.UtteranceProgressListener
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
@@ -34,6 +36,7 @@ class Bridge(private val act: MainActivity, private val web: WebView) {
     private var sampleNo = 0
     private var ttsReady = false
     private val tts: TextToSpeech = TextToSpeech(act) { ttsReady = it == TextToSpeech.SUCCESS }.apply {
+        setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
         setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(id: String?) {}
             override fun onDone(id: String?) { if (id == "end") js("TB.onSpeakDone()") }
@@ -61,12 +64,37 @@ class Bridge(private val act: MainActivity, private val web: WebView) {
             return
         }
         tts.language = loc
-        tts.setSpeechRate(0.85f)
-        // Long texts are split so each piece stays under the engine's limit.
-        val parts = text.split(Regex("(?<=[.!?:])\\s+")).filter { it.isNotBlank() }
-        parts.forEachIndexed { i, p ->
-            tts.speak(p, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, if (i == parts.lastIndex) "end" else "p$i")
+        pickVoice(loc)?.let { runCatching { tts.voice = it } }
+        tts.setSpeechRate(0.88f)
+        tts.setPitch(1.0f)
+        // One sentence at a time with a short breath between them; a longer one at a new line.
+        val lines = text.split(Regex("\\n+")).map { it.trim() }.filter { it.isNotBlank() }
+        val pieces = ArrayList<Pair<String, Int>>()  // sentence, pause after (ms)
+        lines.forEach { line ->
+            val sents = line.split(Regex("(?<=[.!?:;])\\s+")).filter { it.isNotBlank() }
+            sents.forEachIndexed { i, sn -> pieces.add(sn to if (i == sents.lastIndex) 550 else 280) }
         }
+        if (pieces.isEmpty()) { js("TB.onSpeakDone()"); return }
+        var n = 0
+        pieces.forEachIndexed { i, (sn, pause) ->
+            val last = i == pieces.lastIndex
+            tts.speak(sn, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, if (last) "end" else "p${n++}")
+            if (!last) tts.playSilentUtterance(pause.toLong(), TextToSpeech.QUEUE_ADD, "s${n++}")
+        }
+    }
+
+    /** The most natural voice already on the phone: this language and country, offline, highest quality, neural if named so. */
+    private fun pickVoice(loc: Locale): Voice? {
+        val all = runCatching { tts.voices }.getOrNull() ?: return null
+        fun score(v: Voice): Int {
+            var sc = v.quality / 10
+            if (v.locale.country == loc.country) sc += 1000
+            if (!v.isNetworkConnectionRequired) sc += 500
+            if (v.features.contains("notInstalled")) sc -= 5000
+            if (Regex("neural|wavenet|studio|-x-.*-local", RegexOption.IGNORE_CASE).containsMatchIn(v.name)) sc += 100
+            return sc
+        }
+        return all.filter { it.locale.language == loc.language }.maxByOrNull { score(it) }
     }
 
     @JavascriptInterface fun stopSpeaking() { tts.stop() }

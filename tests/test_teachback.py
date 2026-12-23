@@ -131,3 +131,18 @@ def test_phone_photo_is_shrunk(tmp_path):
     p = tmp_path / "big.png"
     Image.new("RGBA", (4000, 3000)).save(p)
     assert max(Image.open(io.BytesIO(_photo_as_jpeg(str(p)))).size) == 1800
+
+
+def test_free_text_rejects_negated_warning_answer():
+    from teachback.quiz import Question, grade_free_text
+    q = Question("q1", "p1", "warning", "What should you do if you have chest pain?", [], "Call 911", "Call 911 at once.", [1], ["911"])
+    assert grade_free_text(q, "I would not call 911").correct is False
+    assert grade_free_text(q, "Call 911 right away").correct is True
+
+
+def test_lost_do_not_is_caught_when_negation_is_misplaced():
+    from teachback.verify import _warning_kept
+    src = "do not take ibuprofen for pain."
+    assert _warning_kept(src, "Take ibuprofen with food, not on an empty stomach.") is False
+    assert _warning_kept(src, "Avoid ibuprofen for pain.") is True
+    assert _warning_kept(src, "Do not take ibuprofen.") is True

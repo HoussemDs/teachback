@@ -47,13 +47,14 @@ Emergency warning signs are pinned to the top of the plan.
 - In the adversarial test, all 18 injected bad sentences were blocked before reaching the patient.
 - Medical jargon words dropped from 37 to 3 across the five letters in rules-only mode.
 - With MedGemma 2 E4B (Q4, Ollama, Kaggle T4 x2) on the five test letters: the model's own sentences covered every safety point on 4 of 5 letters and 64.3% on the hardest one; 9 of 102 model sentences were blocked by the grounding checks and replaced; median plan reading grade 4.9 (letters 6.9); median 16 seconds per letter.
-- We compared five small models with the same checks. Qwen2.5 1.5B covered 98.8% of safety points on its own with no blocked sentence; Gemma 3 1B had 33 of 43 sentences blocked. The grounding checks are what make a 1.5B model safe to show a patient.
+- We compared five small models with the same checks. Qwen2.5 1.5B covered 98.8% of safety points on its own with no blocked sentence; Gemma 3 1B had 33 of 43 sentences blocked. On these five synthetic letters the checks rejected nothing from Qwen2.5 1.5B; they are a backstop, not proof of safety.
+- On public data (MedGemma 2 E4B, 30 items each): MTSamples clinical notes go from grade 10.1 to 3.8 and Asclepius notes from 12.5 to 5.1. The same model with no checks put a number that is not in the source in 10% of items (3 of 30 per set); TeachBack added none, which is by design since the same check gates and scores. No clinician has reviewed the output. It reads a bit higher than the unchecked model (3.8 against 3.0) because it keeps doses and warnings, and it is about 4 times slower.
 - On a real mid-range phone (Redmi Note 14, 6 GB RAM), fully offline: the heart failure letter in about 4 minutes, 13 model sentences, none blocked, 100% of safety points covered, medical jargon words 14 to 1, and the phone stayed under 35 C.
 - The same five letters as images: MedGemma 2 read back every number and all 22 medicines (clean synthetic images).
 
 ## What we learned
 
-Grounding is a product feature, not a research detail. A plain sentence with a visible source line is something a nurse can trust in seconds. We also learned that a smaller model plus strict checks beats a bigger model with no checks for this job.
+Grounding is a product feature, not a research detail. A plain sentence with a visible source line is something a nurse can trust in seconds.
 
 ## What's next for TeachBack
 

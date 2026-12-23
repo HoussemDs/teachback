@@ -29,7 +29,7 @@ function t(k, vars) {
 function save() {
   A.put("done", JSON.stringify([...S.done]));
 }
-function toast(msg, ms = 4000) {
+function toast(msg, ms = 8000) {
   const el = $("#toast"); el.textContent = msg; el.hidden = false;
   clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), ms);
 }
@@ -45,7 +45,8 @@ function speak(text, btn, lang) {
   stopSpeaking();
   S.speaking = btn || true;
   if (btn) { btn.setAttribute("aria-pressed", "true"); btn.querySelector(".lbl") && (btn.querySelector(".lbl").textContent = t("stop")); }
-  A.speak(text, I18N[lang || S.lang]?.tts || "en-US");
+  const tag = I18N[lang || S.lang]?.tts || "en-US";
+  A.speak(speechText(text, tag), tag);
 }
 function stopSpeaking() {
   A.stopSpeaking();
@@ -310,6 +311,7 @@ function viewQuiz() {
       <section class="card"><div class="card-head"><h2>${esc(q.prompt)}</h2>${speakBtn("w")}</div></section>
       <button class="mic ${Q.listening ? "on" : ""}" id="mic" aria-label="${t("speak")}">&#127908;</button>
       <p class="center"><b>${t("speak")}</b></p>
+      <p class="center muted">${t("mic_note")}</p>
       ${Q.words ? `<p>${t("heard")} <b>${esc(Q.words)}</b></p>` : ""}
       <label for="words" class="muted">${t("or_type")}</label>
       <input type="text" id="words" value="${esc(Q.words || "")}">
@@ -421,7 +423,7 @@ document.addEventListener("click", (e) => {
     S.quiz.answers[S.quiz.i] = q.options[+d.opt];
     render();
     const ok = q.options[+d.opt] === q.answer;
-    speak((ok ? t("right") : t("wrong")) + " " + q.explain, null, ok ? S.lang : "en");
+    speak((ok ? t("right") : t("wrong")) + " " + q.explain, null, ok || planLang() === S.lang ? S.lang : "en");
     $("#qNext")?.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
@@ -523,14 +525,14 @@ window.TB = {
   onGraded(json) {
     const g = parse(json); if (!g || !S.quiz) return;
     S.quiz.wordsGrade = g; render();
-    speak((g.correct ? t("right") : t("wrong")) + " " + g.feedback, null, g.correct ? S.lang : "en");
+    speak((g.correct ? t("right") : t("wrong")) + " " + g.feedback, null, g.correct || planLang() === S.lang ? S.lang : "en");
   },
   onSpeakDone() { stopSpeaking(); },
   onAiTest(json) {
     S.aiTesting = false; S.aiTestOut = parse(json);
     const el = $("#aiCard"); if (el) el.outerHTML = aiCard();
   },
-  onVoiceMissing() { toast(t("voice_missing"), 7000); },
+  onVoiceMissing() { toast(t("voice_missing"), 9000); },
   onDownload(a, b) {
     S.modelState = "downloading"; S.dl = { a, b };
     const el = $("#aiCard");

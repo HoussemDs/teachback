@@ -56,6 +56,20 @@ class Check:
     reasons: list[str] = field(default_factory=list)
 
 
+_SKIP = {"taking", "take", "using", "your", "this", "that", "with", "until", "from", "unless", "have", "drink", "eating", "doing"}
+
+
+def _warning_kept(low_src: str, text: str) -> bool:
+    """The negation must sit just before the thing it forbids, not anywhere in the sentence."""
+    targets: set[str] = set()
+    for m in re.finditer(r"\b(?:do not|don't|stop|avoid|never)\b\W+((?:\w+\W+){0,3})", low_src):
+        targets |= {w for w in re.findall(r"[a-z]{4,}", m.group(1)) if w not in _SKIP}
+    present = [t for t in targets if re.search(r"\b" + re.escape(t[:5]), text, re.I)]
+    if not present:
+        return bool(NEG_OUT.search(text))
+    return all(re.search(r"(?:" + NEG_OUT.pattern + r")(?:\W+\w+){0,5}?\W+" + re.escape(t[:5]), text, re.I) for t in present)
+
+
 def check_sentence(text: str, cited: list[int], letter: Letter, drug_names: list[str], allowed_lines: set[int] | None = None) -> Check:
     reasons = []
     valid = [n for n in cited if letter.get(n) and letter.get(n).text.strip()]
@@ -74,7 +88,7 @@ def check_sentence(text: str, cited: list[int], letter: Letter, drug_names: list
     for m in DRUG_LIKE.finditer(low_text):
         if m.group(0) not in low_src:
             reasons.append(f"medicine not in cited line: {m.group(0)}")
-    if NEG_SRC.search(source) and re.search(r"\b(do not|don't|stop|avoid|never)\b", low_src) and not NEG_OUT.search(text):
+    if NEG_SRC.search(source) and re.search(r"\b(do not|don't|stop|avoid|never)\b", low_src) and not _warning_kept(low_src, text):
         reasons.append("lost a warning word (do not / stop / avoid)")
     if len(text.split()) < 2:
         reasons.append("too short")

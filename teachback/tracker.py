@@ -95,7 +95,7 @@ def build(points) -> dict:
                 "route": d.get("route", ""),
                 "purpose": d.get("purpose", ""),
                 "times": dose_times(phrase),
-                "as_needed": "only when needed" in phrase.lower(),
+                "as_needed": bool(re.search(r"as needed|only when needed|if needed|when needed|\bprn\b", phrase, re.I)),
                 "days": duration_days(d.get("duration", "")),
             })
         elif p.kind == "follow_up":

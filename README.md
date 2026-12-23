@@ -2,7 +2,7 @@
 
 **Discharge letters patients understand, and proof that they did.**
 
-TeachBack turns a hospital discharge letter into a plain-language care plan where every sentence links to the exact line of the letter it came from. Then it runs a short teach-back quiz to find what the patient did not understand, before they leave the ward. It runs offline on small open models: MedGemma 2 E4B on a computer, Qwen2.5 1.5B inside the Android app. The letter never leaves the device.
+TeachBack turns a hospital discharge letter into a plain-language care plan where every sentence links to the exact line of the letter it came from. Then it runs a short teach-back quiz to find what the patient did not understand, before they leave the ward. It runs offline on small open models: MedGemma 2 E4B on a computer, Qwen2.5 1.5B inside the Android app. The letter never leaves the device once the 1.6 GB model is downloaded. Spoken quiz answers use Android's own speech recognizer, which is offline only if the phone has the language pack installed; you can type the answer instead.
 
 The Android app is built for older patients in Canada and the USA: large text and buttons, English, French (Canada) and Spanish (US), read-aloud on every card, spoken answers, today's doses with reminders, and a one-tap Help button for 911, 811 and Poison Control.
 
@@ -35,7 +35,7 @@ Two gaps remain:
    - names a medicine that is not in the cited lines,
    - loses a "do not", "stop" or "avoid" from the source.
 
-   A blocked sentence is replaced by a rule-based rewrite of the same line. If the model skips a safety point, TeachBack adds it back. Coverage of the checklist is 100% by construction, and the app shows how much the model covered on its own.
+   A blocked sentence is replaced by a rule-based rewrite of the same line. If the model skips a safety point, TeachBack adds it back. 100% of the rule-extracted checklist lines end up cited in the plan (the extractor was written on the same five synthetic letters), and the app shows how much the model covered on its own.
 5. **Runs a teach-back quiz** built from the checklist, not invented by the model: "What should you do if you have chest pain?", "Your letter talks about ibuprofen. What should you do with it now?", "What is your new dose of lisinopril?". Wrong answers get the plain explanation and the original line. One question is answered in the patient's own words and judged by the model, which is the real teach-back method nurses use.
 6. **Hands the nurse a short list** of the points this patient got wrong, plus the medication list as a FHIR R4 bundle that other systems can import.
 
@@ -97,11 +97,21 @@ All numbers below come from `python eval/evaluate.py` on the five synthetic lett
 
 Qwen2.5 1.5B was the only model under 2 GB with no blocked sentence, so the Android app uses it (Apache 2.0, LiteRT-LM q8 file, 1.6 GB). Gemma 3 1B letters where the model produced nothing usable count as 0.
 
-**On a real phone** (Xiaomi Redmi Note 14, MediaTek Helio G99, 6 GB RAM, Android 16, Qwen2.5 1.5B q8 on CPU, 4 threads, 19 December 2026): heart failure letter in 220 to 230 seconds, 6 model calls, 13 model sentences accepted, 0 blocked, 100% of safety points covered by the model, plan grade 4.5 (letter 5.8), medical jargon words 14 to 1. Battery temperature rose from 29.6 to 34.9 C; free memory never went under 2.2 GB. One phone and one letter: treat these as a first measurement, not a benchmark.
+**On a real phone** (Xiaomi Redmi Note 14, MediaTek Helio G99, 6 GB RAM, Android 16, Qwen2.5 1.5B q8 on CPU, 4 threads, 19 December 2026): heart failure letter in 220 to 230 seconds, 6 model calls, 13 model sentences accepted, 0 blocked, 100% of safety points covered by the model, plan grade 4.5 (letter 5.8), medical jargon words 14 to 1. Battery temperature stayed under 35 C (it started at 29.6 C); free memory never went under 2.2 GB. One phone and one letter: treat these as a first measurement, not a benchmark.
 
 **Photos:** the five letters drawn as slightly rotated images and read by MedGemma 2: every number in each letter was read back and all 22 medicines were found. These are clean synthetic images, not real phone photos. Reproduce with `python eval/photo_test.py --out out` against a running model server.
 
-**Public datasets:** `eval/benchmark.py` and `notebooks/teachback_benchmark.ipynb` run TeachBack on MTSamples discharge summaries and Asclepius synthetic notes, and compare rewrites on PLABA, with charts.
+**Public datasets** (MedGemma 2 E4B Q4, Kaggle T4 x2, 30 items each, seed 0, no failed item; `eval/benchmark.py`). Reading grade is Flesch-Kincaid. "Raw" is the same model asked to simplify with no checks.
+
+| Set | Notes scanned, parsed | Source grade | Raw model grade | TeachBack grade | New numbers, raw | New numbers, TeachBack | Model sentences accepted, blocked | Seconds, raw / TeachBack |
+|---|---|---|---|---|---|---|---|---|
+| MTSamples | 108, 65.7% | 10.1 | 3.0 | 3.8 | 10% | 0% | 838, 122 | 12 / 56 |
+| Asclepius | 3000, 61.9% | 12.5 | 3.4 | 5.1 | 10% | 0% | 618, 91 | 8 / 31 |
+
+Plain reading: the raw model writes simpler text but put a number that is not in the letter in 3 of 30 items on each set (10%, no confidence interval). TeachBack's 0% is by design: the same numeric check that gates sentences also scores them, so it shows the filter runs, not independent faithfulness. Only notes the parser could split were used. Flesch-Kincaid rewards short sentences, so the raw model's lower grade is not evidence it is easier to understand. TeachBack reads a little higher (grade 3.8 and 5.1 against 3.0 and 3.4) because it keeps the doses, dates and warnings, and it never added a number. It is also about 4 times slower, because each sentence is checked and sections are retried. On PLABA (30 items) the source reads at grade 16.4 and the human plain-language rewrite at 13.9; the raw model got 3.9. Charts: `docs/charts/`.
+
+![Reading grade](docs/charts/2_reading_grade.png)
+![New numbers](docs/charts/3_new_numbers.png)
 
 ## Run it
 
@@ -114,7 +124,7 @@ pip install -r requirements.txt
 python app.py                                           # rules-only mode at http://127.0.0.1:7860
 ```
 
-### With MedGemma 2 E4B on your own computer (CPU is fine, about 5 GB RAM)
+### With MedGemma 2 E4B on your own computer (measured only on a Kaggle T4 GPU; CPU speed and RAM were not measured)
 
 MedGemma 2 is released under Google's Health AI Developer Foundations terms. Read and accept them on the model page (huggingface.co/google/medgemma-2-E4B-it) before downloading.
 
@@ -156,7 +166,8 @@ pytest -q
 ## Safety and scope
 
 - TeachBack explains what the care team wrote. It does not diagnose, change treatment or give new advice.
-- Every sentence shown to a patient is either a verified model sentence or a rule-based rewrite of a cited line.
+- Every sentence shown to a patient passes the automated checks above, or is a rule-based rewrite of a cited line. Automated checks are not clinical review.
+- Known limits, not measured: (1) no clinician reviewed any accepted model sentence; (2) the rule extractor was developed on the same five synthetic letters it is scored on, with no held-out letters; (3) the checks do not compare units (mg against mcg); (4) the adversarial test is 18 sentences from a mock written by the authors, so it is a unit test, not a miss rate; (5) photo tests used clean synthetic images, and an OCR misread is cited faithfully and passes the checks, so check doses against the paper letter; (6) the phone result is one phone and one letter.
 - Emergency warning signs are pinned to the top of the plan.
 - The quiz feeds a nurse review list. The nurse stays in charge.
 - All sample letters are synthetic and written for this project. No real patient data was used.
@@ -164,7 +175,7 @@ pytest -q
 
 ## Built with
 
-Python, Gradio, MedGemma 2 E4B (Google, HAI-DEF terms), Gemma 4 architecture, llama.cpp and Ollama for local inference, the OpenAI-compatible chat API, FHIR R4, RapidOCR (optional), pytest. Android: Kotlin, Chaquopy (Python on Android), LiteRT-LM with Qwen2.5 1.5B Instruct (Apache 2.0), Google ML Kit text recognition, Android TextToSpeech and speech recognition. AI coding assistance: Claude (Anthropic) helped write and test the code, as the GenHacks rules ask entrants to disclose.
+Python, Gradio, MedGemma 2 E4B (Google, HAI-DEF terms), llama.cpp and Ollama for local inference, the OpenAI-compatible chat API, FHIR R4, RapidOCR (optional), pytest. Android: Kotlin, Chaquopy (Python on Android), LiteRT-LM with Qwen2.5 1.5B Instruct (Apache 2.0), Google ML Kit text recognition, Android TextToSpeech and speech recognition. AI coding assistance: Claude (Anthropic) helped write and test the code, as the GenHacks rules ask entrants to disclose.
 
 ## What is next
 

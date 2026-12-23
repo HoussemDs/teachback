@@ -22,3 +22,17 @@ def test_every_language_has_every_word():
     keys = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
     missing = {lang: sorted(set(keys["en"]) - set(k)) for lang, k in keys.items()}
     assert not any(missing.values()), missing
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+@pytest.mark.parametrize("text,tag,want", [
+    ("Take 5 mg by mouth BID. BP 120/80.", "en-US", "Take 5 milligrams by mouth twice a day. blood pressure 120 over 80."),
+    ("Gain 2.5 lbs [1] (Source: line 4)", "en-US", "Gain 2 point 5 pounds"),
+    ("Prenez 500 mg, tension 120/80", "fr-CA", "Prenez 500 milligrammes, tension 120 sur 80"),
+    ("Tome 10 mg, EF 35%", "es-US", "Tome 10 miligramos, EF 35 por ciento"),
+])
+def test_speech_text(text, tag, want):
+    import json
+    code = (UI / "i18n.js").read_text() + f";console.log(JSON.stringify(speechText({json.dumps(text)}, {json.dumps(tag)})))"
+    out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == want

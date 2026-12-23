@@ -6,3 +6,4 @@ __pycache__/
 .gradio/
 .browser-profile/
 .phone_view.log
+*.mp4

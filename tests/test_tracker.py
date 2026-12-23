@@ -139,3 +139,11 @@ def test_build_from_real_sample_letter():
     assert start == dt.date(2026, 8, 21)
     p = T.progress(tr, start, start + dt.timedelta(days=3))
     assert p.passed == 3 and p.total == 14
+
+
+def test_as_needed_wording_gets_no_alarms():
+    from teachback.extract import SafetyPoint  # noqa: F401
+    class P:  # minimal stand-in for a medication point
+        kind = "medication"; id = "m1"; summary = "x"
+        data = {"name": "Tylenol", "frequency": "every 6 hours as needed", "dose": "500 mg"}
+    assert T.build([P()])["meds"][0]["as_needed"] is True
