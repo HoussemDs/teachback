@@ -8,7 +8,7 @@ The Android app is built for older patients in Canada and the USA: large text an
 
 GenHacks 2026, Healthcare and Environmental track.
 
-**Why this is different:** every sentence cites a line of the letter, a check blocks any number, medicine or "do not" that the line does not support, a quiz finds what the patient still misses, and all of it runs offline on a mid-range phone.
+**Why this is different:** every care-plan sentence cites a line of the letter, automated checks block changed numbers, unsupported medicine names and lost "do not" warnings (with the limits listed under Safety and scope), a quiz finds what the patient still misses, and it runs offline on a mid-range phone.
 
 **Results at a glance** (details and limits below):
 - On public clinical notes the same model with no checks put a number that is not in the source in 10% of items (3 of 30); TeachBack added none. That 0% is by design, since the same check gates and scores.
@@ -19,9 +19,11 @@ GenHacks 2026, Healthcare and Environmental track.
 
 ## Try it on Android
 
-<img src="docs/qr_apk.png" width="180" alt="QR code: download the TeachBack APK">
+<img src="docs/qr_apk.png" width="180" alt="QR code: download the TeachBack APK"> &nbsp;&nbsp; <a href="https://youtu.be/9VP4QVFeJss"><img src="https://img.youtube.com/vi/9VP4QVFeJss/hqdefault.jpg" width="240" alt="Watch the TeachBack demo video"></a>
 
-Scan with an Android phone (Android 8 or newer), or open [TeachBack.apk](https://github.com/HoussemDs/teachback/releases/latest/download/TeachBack.apk). Allow "install unknown apps" when asked. The app works at once without the AI. For simpler words and French or Spanish plans, open **More** and download the AI (1.6 GB, once, Wi-Fi recommended). After that it runs fully offline.
+**[Watch the demo video](https://youtu.be/9VP4QVFeJss)**
+
+Scan with a 64-bit (arm64) Android phone (Android 8 or newer), or open [TeachBack.apk](https://github.com/HoussemDs/teachback/releases/latest/download/TeachBack.apk). Allow "install unknown apps" when asked. The app works at once without the AI. For simpler words and French or Spanish plans, open **More** and download the AI (1.6 GB, once, Wi-Fi recommended, about 6 GB of RAM needed). After that it runs fully offline. The downloadable APK is the 19 December build; newer safety and voice changes are in the source.
 
 ## The problem
 
@@ -86,7 +88,7 @@ The Android app runs the same `teachback` package. The rules plan shows in under
 
 ## Results
 
-All numbers below come from `python eval/evaluate.py` on the five synthetic letters in `samples/`.
+The rules-only, adversarial and MedGemma numbers below come from `python eval/evaluate.py` on the five synthetic letters in `samples/`. The model comparison, phone, photo and public-dataset results are described in their own paragraphs.
 
 **Rules-only engine (no model):** 62 safety points across 5 letters, 100% covered, 100% of plan sentences cited, medical jargon words cut from 37 to 3.
 
@@ -133,7 +135,9 @@ pip install -r requirements.txt
 python app.py                                           # rules-only mode at http://127.0.0.1:7860
 ```
 
-### With MedGemma 2 E4B on your own computer (measured only on a Kaggle T4 GPU; CPU speed and RAM were not measured)
+### With MedGemma 2 E4B on your own computer
+
+Speed was measured on a Kaggle T4 GPU. On one laptop CPU, a single run on the heart failure letter took about 7 minutes; RAM use was not measured.
 
 MedGemma 2 is released under Google's Health AI Developer Foundations terms. Read and accept them on the model page (huggingface.co/google/medgemma-2-E4B-it) before downloading.
 
@@ -175,8 +179,8 @@ pytest -q
 ## Safety and scope
 
 - TeachBack explains what the care team wrote. It does not diagnose, change treatment or give new advice.
-- Every sentence shown to a patient passes the automated checks above, or is a rule-based rewrite of a cited line. Automated checks are not clinical review.
-- Known limits, not measured: (1) no clinician reviewed any accepted model sentence; (2) the rule extractor was developed on the same five synthetic letters it is scored on, with no held-out letters; (3) the checks do not compare units (mg against mcg); (4) the adversarial test is 18 sentences from a mock written by the authors, so it is a unit test, not a miss rate; (5) photo tests used clean synthetic images, and an OCR misread is cited faithfully and passes the checks, so check doses against the paper letter; (6) the phone result is one phone and one letter.
+- Every care-plan sentence passes the automated checks above, or is a rule-based rewrite of a cited line. One exception: when the model judges the own-words quiz answer, its short note on what was missed is shown without these checks. Automated checks are not clinical review.
+- Known limits, not measured: (1) no clinician reviewed any accepted model sentence; (2) the rule extractor was developed on the same five synthetic letters it is scored on, with no held-out letters; (3) the checks do not compare units (mg against mcg), do not check numbers spelled as words, can miss a new drug name without a common ending (for example aspirin), only guard "do not", "stop", "avoid" and "never", and can miss a changed word (in one laptop run "2 g of sodium" became "2 grams of salt"); (4) the adversarial test is 18 sentences from a mock written by the authors, so it is a unit test, not a miss rate; (5) photo tests used clean synthetic images, and an OCR misread is cited faithfully and passes the checks, so check doses against the paper letter; (6) the phone result is one phone and one letter.
 - Emergency warning signs are pinned to the top of the plan.
 - The quiz feeds a nurse review list. The nurse stays in charge.
 - All sample letters are synthetic and written for this project. No real patient data was used.
@@ -184,13 +188,13 @@ pytest -q
 
 ## Built with
 
-Python, Gradio, MedGemma 2 E4B (Google, HAI-DEF terms), llama.cpp and Ollama for local inference, the OpenAI-compatible chat API, FHIR R4, RapidOCR (optional), pytest. Android: Kotlin, Chaquopy (Python on Android), LiteRT-LM with Qwen2.5 1.5B Instruct (Apache 2.0), Google ML Kit text recognition, Android TextToSpeech and speech recognition. AI coding assistance: Claude (Anthropic) helped write and test the code, as the GenHacks rules ask entrants to disclose.
+Python, Gradio, MedGemma 2 E4B (Google, HAI-DEF terms), llama.cpp and Ollama for local inference, the OpenAI-compatible chat API, FHIR R4, RapidOCR (optional), pytest. Android: Kotlin, Chaquopy (Python on Android), LiteRT-LM with Qwen2.5 1.5B Instruct (Apache 2.0), Google ML Kit text recognition, Android TextToSpeech and speech recognition. Demo video narration: synthetic speech from Piper text-to-speech with the LJSpeech voice. AI coding assistance: Claude (Anthropic) helped write and test the code, as the GenHacks rules ask entrants to disclose.
 
 ## What is next
 
 - Run the 5-question quiz with real readers, original letter versus TeachBack plan, and report the change.
 - Make the phone faster: about 4 minutes per letter on a mid-range phone is too long. Fewer, shorter model calls are the first step.
-- Translate the rules-based sentences and the quiz into French and Spanish, so they do not depend on the model.
+- Translate the rules-based sentences and the quiz into French and Spanish. Today the quiz is English only, and a French or Spanish plan needs the model.
 - Test with a real photo of a printed letter, and with older adults.
 - The same pipeline can drive a follow-up phone call after discharge: the checklist and quiz are already structured data.
 

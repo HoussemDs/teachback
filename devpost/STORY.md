@@ -20,13 +20,15 @@ TeachBack reads a discharge letter (pasted, or from a photo) and gives three thi
 
 Emergency warning signs are pinned to the top of the plan.
 
-**On Android, for older patients in Canada and the USA:** take a photo of the letter, and the phone does the rest offline. Large text and buttons, one task per screen, English, French (Canada) and Spanish (US). Every card has a Listen button, and the teach-back answer can be spoken. A Today screen lists the doses due today, reads the day out loud and sets an alarm for each dose with a "Taken" button. A red Help button is always on screen and dials 911, 811 or Poison Control.
+**On Android, for older patients in Canada and the USA:** take a photo of the letter and the phone reads it and makes the plan on the device. The simpler AI wording needs a one-time 1.6 GB download and a phone with about 6 GB of memory; after that the letter stays on the phone. Large text and buttons, one task per screen, screens in English, French (Canada) and Spanish (US). French and Spanish plans are written by the on-device model (not yet evaluated), and the quiz is in English for now. Every card has a Listen button, and the teach-back answer can be spoken (Android speech recognition, offline only if the phone has the language pack; typing also works). A Today screen lists the doses due today, reads the day out loud and sets a reminder for each dose with a "Taken" button. A red Help button is always on screen with 911, Poison Control and, for Canada, the 811 health line.
+
+The downloadable APK is the 19 December build; the latest safety and voice changes are in the source code.
 
 ## How we built it
 
 - **Parsing and safety checklist (no model):** the letter is split into numbered lines and sections. Rules pull out every medication with its change status (new, changed, stopped, continue), dose and frequency, every warning sign with its urgency, every follow-up and home-care rule.
 - **Plain language with MedGemma 2 E4B:** Google's new 4B medical model, running locally through Ollama or llama.cpp. For each section it returns JSON sentences, each with the line numbers it is based on.
-- **Grounding checks:** each model sentence is accepted only if its cited lines exist in that section, every number in it appears in those lines, every medicine it names appears in those lines, and no "do not", "stop" or "avoid" was lost. Blocked sentences are replaced with a rule-based rewrite of the same line, and any safety point the model skipped is added back.
+- **Grounding checks:** each model sentence is accepted only if its cited lines exist in that section, every number written in digits appears in those lines, medicine names from the letter or with common drug endings appear in those lines, and a "do not", "stop" or "avoid" instruction is not lost. Blocked sentences are replaced with a rule-based rewrite of the same line, and any safety point the model skipped is added back. These checks do not catch everything: units (mg against mcg), numbers spelled as words, some drug names and changed words (sodium rewritten as salt) can slip through.
 - **Quiz:** generated from the checklist, not from free model output, so every correct answer traces to a line. The own-words answer is judged by the model with a keyword fallback.
 - **Front end:** Gradio, with a warm, readable layout for patients and families.
 - **Model-swappable backend:** any OpenAI-compatible server works, so the same code runs MedGemma 2 E4B on a laptop CPU or a free Kaggle GPU, or no model at all.
@@ -43,10 +45,10 @@ Emergency warning signs are pinned to the top of the plan.
 
 ## Accomplishments that we're proud of
 
-- 100% of plan sentences carry a source line, and 100% of the safety checklist reaches the plan, on all five test letters.
+- 100% of plan sentences carry a source line, and 100% of the rule-extracted safety checklist reaches the plan, on all five synthetic test letters (the rules were written on those same letters).
 - In the adversarial test, all 18 injected bad sentences were blocked before reaching the patient.
 - Medical jargon words dropped from 37 to 3 across the five letters in rules-only mode.
-- With MedGemma 2 E4B (Q4, Ollama, Kaggle T4 x2) on the five test letters: the model's own sentences covered every safety point on 4 of 5 letters and 64.3% on the hardest one; 9 of 102 model sentences were blocked by the grounding checks and replaced; median plan reading grade 4.9 (letters 6.9); median 16 seconds per letter.
+- With MedGemma 2 E4B (Q4, Ollama, Kaggle T4 x2) on the five test letters: the model's own sentences covered every safety point on 4 of 5 letters and 64.3% on the hardest one; 9 of 102 model sentences were blocked by the grounding checks and replaced; median plan reading grade 4.9 (letters 6.9); median 16 seconds per letter on those GPUs (296 seconds for the heart failure letter).
 - We compared five small models with the same checks. Qwen2.5 1.5B covered 98.8% of safety points on its own with no blocked sentence; Gemma 3 1B had 33 of 43 sentences blocked. On these five synthetic letters the checks rejected nothing from Qwen2.5 1.5B; they are a backstop, not proof of safety.
 - On public data (MedGemma 2 E4B, 30 items each): MTSamples clinical notes go from grade 10.1 to 3.8 and Asclepius notes from 12.5 to 5.1. The same model with no checks put a number that is not in the source in 10% of items (3 of 30 per set); TeachBack added none, which is by design since the same check gates and scores. No clinician has reviewed the output. It reads a bit higher than the unchecked model (3.8 against 3.0) because it keeps doses and warnings, and it is about 4 times slower.
 - On a real mid-range phone (Redmi Note 14, 6 GB RAM), fully offline: the heart failure letter in about 4 minutes, 13 model sentences, none blocked, 100% of safety points covered, medical jargon words 14 to 1, and the phone stayed under 35 C.
@@ -60,5 +62,5 @@ Grounding is a product feature, not a research detail. A plain sentence with a v
 
 - A small reader study: the same quiz after reading the original letter and after reading the TeachBack plan.
 - A faster phone version: 4 minutes per letter is too long. Fewer, shorter model calls come first.
-- French and Spanish for the rules-based sentences and the quiz, so they do not depend on the model.
+- Translate the rules-based sentences and the quiz into French and Spanish. Today the quiz is English only, and a French or Spanish plan needs the model.
 - A follow-up call two days after discharge that reuses the same checklist and quiz.
